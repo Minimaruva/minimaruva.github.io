@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DitherImage from '../components/DitherImage.astro';
+---
+<BaseLayout title="Not found">
+  <header class="page-head wrap">
+    <span class="label">Error 404</span>
+    <h1 class="page-title">Overexposed.</h1>
+    <p class="lead measure">This page didn’t come out. Try the <a href="/">home page</a> or the <a href="/work/">work</a>.</p>
+  </header>
+  <section class="section wrap" style="max-width:640px;margin-left:0">
+    <DitherImage scene="sun" mode="bayer" cell={6} width={640} height={320} alt="A dithered sunset" reveal={false} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+/** Grain DitherImage: a photo or stand-in scene drawn as a Bayer dither or halftone. See src/scripts/dither.ts. */
+interface Props {
+  src?: string;
+  scene?: 'sun' | 'sphere' | 'rings' | 'board' | 'grid';
+  mode?: 'bayer' | 'halftone';
+  cell?: number;
+  tone?: 'ink' | 'safelight' | 'cyan';
+  width?: number;
+  height?: number;
+  reveal?: boolean;
+  contrast?: number;
+  alt?: string;
+  caption?: string;
+  class?: string;
+}
+const {
+  src, scene = 'sun', mode = 'bayer', cell, tone = 'ink', width = 600, height = 400,
+  reveal = true, contrast, alt = '', caption, class: className,
+} = Astro.props;
+---
+<grain-dither
+  class:list={['gr-dither', className]}
+  data-src={src}
+  data-scene={scene}
+  data-mode={mode}
+  data-cell={cell}
+  data-tone={tone}
+  data-width={width}
+  data-height={height}
+  data-contrast={contrast}
+  data-reveal={reveal ? '' : undefined}
+  role={src ? undefined : 'img'}
+  aria-label={src ? undefined : alt || undefined}
+>
+  <div class="gr-dither__frame" style={`aspect-ratio: ${width} / ${height}`}>
+    {src && <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />}
+  </div>
+  {caption && <span class="gr-dither__cap">{caption}</span>}
+</grain-dither>
+
+<script>
+  import '../scripts/dither';
+</script>

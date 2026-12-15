@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DitherImage from '../components/DitherImage.astro';
+import { photos } from '../data/photos';
+
+const placeholders = [
+  { scene: 'sun', mode: 'halftone', tone: 'safelight', caption: 'Frame 01 · developing' },
+  { scene: 'sphere', mode: 'halftone', tone: 'ink', caption: 'Frame 02 · developing' },
+  { scene: 'rings', mode: 'halftone', tone: 'cyan', caption: 'Frame 03 · developing' },
+] as const;
+---
+<BaseLayout title="Darkroom" defaultTheme="darkroom" description="Photographs and visual experiments by Vladyslav Yahnon.">
+  <header class="page-head wrap">
+    <span class="label">Darkroom</span>
+    <h1 class="page-title">Photographs &amp; experiments</h1>
+    <p class="lead measure">
+      Pictures I take and things I make for the fun of it. Every image here is redrawn in your browser as a halftone; hover to
+      see the original.
+    </p>
+  </header>
+  <section class="section wrap">
+    {photos.length > 0 ? (
+      <div class="grid-cards">
+        {photos.map((p) => (
+          <DitherImage src={p.src} alt={p.alt} caption={p.caption} mode={p.mode ?? 'halftone'} tone={p.tone ?? 'ink'}
+            cell={12} width={p.width ?? 600} height={p.height ?? 750} />
+        ))}
+      </div>
+    ) : (
+      <>
+        <div class="grid-cards">
+          {placeholders.map((p) => (
+            <DitherImage scene={p.scene} mode={p.mode} tone={p.tone} cell={12} width={600} height={750}
+              alt="Abstract placeholder image" caption={p.caption} />
+          ))}
+        </div>
+        <p class="meta" style="margin-top:var(--space-8)">Prints are still in the tray. Photographs coming soon.</p>
+      </>
+    )}
+  </section>
+</BaseLayout>

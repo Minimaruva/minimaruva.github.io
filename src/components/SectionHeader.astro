@@ -1,0 +1,10 @@
+---
+interface Props { title: string; index?: string; level?: 2 | 3; id?: string }
+const { title, index, level = 2, id } = Astro.props;
+const Tag = `h${level}` as 'h2' | 'h3';
+---
+<header class="gr-sh">
+  {index && <span class="gr-sh__index">{index}</span>}
+  <Tag class="gr-sh__title" id={id}>{title}</Tag>
+  {Astro.slots.has('aside') && <span class="gr-sh__aside"><slot name="aside" /></span>}
+</header>

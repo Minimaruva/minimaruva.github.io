@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import CvEntry from '../components/CvEntry.astro';
+import Tag from '../components/Tag.astro';
+import { site } from '../data/site';
+import { cvSummary, experience, education, hackathons, skills, spokenLanguages, interests } from '../data/cv';
+---
+<BaseLayout title="CV" description="CV of Vladyslav Yahnon: MEng Computer Science with AI, University of Southampton.">
+  <header class="page-head wrap">
+    <span class="label">Curriculum vitae</span>
+    <h1 class="page-title">{site.name}</h1>
+    <p class="lead measure">{cvSummary.headline}.</p>
+    <ul class="hero-facts meta">
+      {cvSummary.facts.map((f) => <li>{f}</li>)}
+    </ul>
+    <div class="hero-actions no-print">
+      {site.cvPdf && <a class="gr-btn gr-btn--primary" href={site.cvPdf} download>Download CV (PDF)</a>}
+      <a class="gr-btn" href={site.links.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="gr-btn gr-btn--link" href={site.links.github} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <section class="section wrap" aria-labelledby="experience">
+    <SectionHeader index="01" title="Experience" id="experience" />
+    {experience.map((item) => <CvEntry item={item} />)}
+  </section>
+
+  <section class="section wrap" aria-labelledby="education">
+    <SectionHeader index="02" title="Education" id="education" />
+    {education.map((item) => <CvEntry item={item} />)}
+  </section>
+
+  <section class="section wrap" aria-labelledby="hackathons">
+    <SectionHeader index="03" title="Hackathons & awards" id="hackathons" />
+    {hackathons.map((item) => <CvEntry item={item} />)}
+  </section>
+
+  <section class="section wrap" aria-labelledby="skills">
+    <SectionHeader index="04" title="Skills" id="skills" />
+    {Object.entries(skills).map(([group, list]) => (
+      <div class="gr-cv">
+        <p class="gr-cv__when">{group}</p>
+        <div class="tag-row">{list.map((s) => <Tag>{s}</Tag>)}</div>
+      </div>
+    ))}
+    <div class="gr-cv">
+      <p class="gr-cv__when">Spoken</p>
+      <p style="margin:0">{spokenLanguages.join(' · ')}</p>
+    </div>
+    <div class="gr-cv">
+      <p class="gr-cv__when">Interests</p>
+      <p style="margin:0">{interests.join(' · ')}</p>
+    </div>
+  </section>
+</BaseLayout>

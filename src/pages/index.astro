@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CvEntry from '../components/CvEntry.astro';
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+import { experience } from '../data/cv';
+
+const featured = projects.filter((p) => p.featured).slice(0, 3);
+const latestRole = experience[0];
+---
+<BaseLayout>
+  <section class="hero wrap" aria-labelledby="hero-name">
+    <span class="label">MEng Computer Science with AI · University of Southampton</span>
+    <h1 class="hero-name" id="hero-name">Vladyslav<br /><em>Yahnon</em></h1>
+    <p class="lead">
+      I build AI tools that stay grounded in their sources, from a Copilot agent for Carnival UK’s data team to a chess
+      coach that runs Stockfish in the browser. I also take photographs.
+    </p>
+    <ul class="hero-facts meta">
+      <li>First Class · 82.5% average</li>
+      <li>Netcraft Prize, Years 1 &amp; 2</li>
+      <li><span class="accent">Open to internships, Jun – Sep 2027</span></li>
+    </ul>
+    <div class="hero-actions">
+      <a class="gr-btn gr-btn--primary" href="/cv/">View CV</a>
+      <a class="gr-btn" href={site.links.github} target="_blank" rel="me noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="gr-btn gr-btn--link" href={site.links.linkedin} target="_blank" rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="work">
+    <SectionHeader index="01 — Work" title="Selected projects" id="work">
+      <a slot="aside" href="/work/">All {projects.length} projects →</a>
+    </SectionHeader>
+    <div class="grid-cards">
+      {featured.map((p, i) => <ProjectCard project={p} frame={`0${i + 1}A`} />)}
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="now">
+    <SectionHeader index="02 — Recently" title="Experience" id="now">
+      <a slot="aside" href="/cv/">Full CV →</a>
+    </SectionHeader>
+    <CvEntry item={latestRole} />
+  </section>
+</BaseLayout>

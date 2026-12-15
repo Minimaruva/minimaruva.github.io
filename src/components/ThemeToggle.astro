@@ -1,0 +1,27 @@
+---
+/** Paper (recruiter) / Darkroom (gallery) switch. Sets data-theme on <html> and remembers the choice. */
+---
+<div class="gr-toggle" role="radiogroup" aria-label="Colour theme">
+  <button type="button" class="gr-toggle__opt" role="radio" data-theme-option="paper" aria-checked="true">Paper</button>
+  <button type="button" class="gr-toggle__opt" role="radio" data-theme-option="darkroom" aria-checked="false">Darkroom</button>
+</div>
+
+<script>
+  const KEY = 'grain-theme';
+  const root = document.documentElement;
+  function sync() {
+    const cur = root.getAttribute('data-theme') || 'paper';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-option]').forEach((b) => {
+      b.setAttribute('aria-checked', String(b.dataset.themeOption === cur));
+    });
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-option]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.themeOption || 'paper';
+      root.setAttribute('data-theme', id);
+      try { localStorage.setItem(KEY, id); } catch { /* private mode */ }
+      sync();
+    });
+  });
+  sync();
+</script>

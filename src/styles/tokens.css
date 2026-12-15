@@ -1,0 +1,68 @@
+/* Grain design system tokens — keep in sync with the Grain artifact (tokens.json) */
+:root, [data-theme="paper"] {
+  --surface: #f2efe8;
+  --surface-raised: #faf8f3;
+  --surface-sunk: #e8e3d8;
+  --ink: #141413;
+  --ink-muted: #5c5a55;
+  --line: #d6d1c6;
+  --line-strong: #8a857a;
+  --safelight: #c8361d;
+  --on-safelight: #ffffff;
+  --cyan: #0b6b78;
+  --on-cyan: #ffffff;
+  --marker: #f2cf3c;
+  --on-marker: #141413;
+  --grain: #d8d2c4;
+  --focus: #0b6b78;
+}
+[data-theme="darkroom"] {
+  --surface: #0f0e0d;
+  --surface-raised: #1a1917;
+  --surface-sunk: #080807;
+  --ink: #ece8df;
+  --ink-muted: #9b968c;
+  --line: #2e2c29;
+  --line-strong: #6b665e;
+  --safelight: #ff5a3c;
+  --on-safelight: #0f0e0d;
+  --cyan: #5ec8d4;
+  --on-cyan: #0f0e0d;
+  --marker: #e2bd3a;
+  --on-marker: #141413;
+  --grain: #26241f;
+  --focus: #5ec8d4;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-0: 0px;
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+  --content-width: 720px;
+  --wide-width: 1120px;
+  --dither-cell: 3px;
+  --halftone-pitch: 8px;
+  --halftone-angle: 45deg;
+  --dot-pitch: 6px;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+.display-xl { font-family: var(--font-display); font-size: 96px; line-height: 0.95; font-weight: 400; letter-spacing: -0.02em; }
+.display-l { font-family: var(--font-display); font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -0.015em; }
+.heading-1 { font-family: var(--font-display); font-size: 40px; line-height: 1.1; font-weight: 400; letter-spacing: -0.01em; }
+.heading-2 { font-family: var(--font-display); font-size: 28px; line-height: 1.2; font-weight: 400; }
+.lead { font-family: var(--font-sans); font-size: 20px; line-height: 30px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 600; }
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }
+.label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; }
+.meta { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; letter-spacing: 0.02em; }
+.code { font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 400; }

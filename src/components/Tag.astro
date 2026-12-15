@@ -1,0 +1,5 @@
+---
+interface Props { tone?: 'plain' | 'safelight' | 'cyan' | 'marker' }
+const { tone = 'plain' } = Astro.props;
+---
+<span class={`gr-tag gr-tag--${tone}`}><slot /></span>

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<BaseLayout title="Writing" description="Notes by Vladyslav Yahnon on building things with AI, maths and code.">
+  <header class="page-head wrap">
+    <span class="label">Notes</span>
+    <h1 class="page-title">Writing</h1>
+    <p class="lead measure">Short notes on what I build and what I learn along the way.</p>
+  </header>
+  <section class="section wrap">
+    {posts.length === 0 ? (
+      <p class="empty measure">The first posts are being written. In the meantime, the <a href="/work/">work</a> page has the projects.</p>
+    ) : (
+      <ul class="row-list measure">
+        {posts.map((post) => (
+          <li>
+            <span class="meta">{fmt(post.data.date)}</span>
+            <a href={`/writing/${post.id}/`}>
+              <span class="row-title">{post.data.title}</span>
+              <p class="muted" style="margin:var(--space-1) 0 0">{post.data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</BaseLayout>

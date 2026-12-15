@@ -1,0 +1,19 @@
+---
+import Tag from './Tag.astro';
+import type { CvItem } from '../data/cv';
+
+interface Props { item: CvItem }
+const { item } = Astro.props;
+const when = item.end ? `${item.start} – ${item.end}` : item.start;
+---
+<article class="gr-cv">
+  <p class="gr-cv__when">{when}</p>
+  <div>
+    <h3 class="gr-cv__role">{item.role}{item.org && <span class="gr-cv__org"> · {item.org}</span>}</h3>
+    {item.place && <p class="gr-cv__place">{item.place}</p>}
+    {item.points && item.points.length > 0 && (
+      <ul class="gr-cv__points">{item.points.map((pt) => <li>{pt}</li>)}</ul>
+    )}
+    {item.tags && item.tags.length > 0 && <div class="tag-row">{item.tags.map((t) => <Tag>{t}</Tag>)}</div>}
+  </div>
+</article>
