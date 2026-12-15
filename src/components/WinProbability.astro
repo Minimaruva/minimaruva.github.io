@@ -1,0 +1,76 @@
+---
+/**
+ * How the chess trainer labels a move: engine eval before and after → win chance (Lichess formula)
+ * → points lost → Best / Inaccuracy / Mistake / Blunder. Thresholds match the app's constants.ts.
+ */
+---
+<win-prob class="wp">
+  <div class="wp__inputs">
+    <label>
+      <span class="label">Before your move <output data-before-out></output></span>
+      <input type="range" min="-800" max="800" step="10" value="120" data-before />
+    </label>
+    <label>
+      <span class="label">After your move <output data-after-out></output></span>
+      <input type="range" min="-800" max="800" step="10" value="-180" data-after />
+    </label>
+  </div>
+  <div class="wp__bars" aria-hidden="true">
+    <div class="wp__bar"><span class="wp__fill" data-bar-before></span><span class="meta">Before</span></div>
+    <div class="wp__bar"><span class="wp__fill" data-bar-after></span><span class="meta">After</span></div>
+  </div>
+  <p class="wp__verdict" aria-live="polite">
+    <span data-verdict class="wp__label"></span>
+    <span class="meta" data-detail></span>
+  </p>
+</win-prob>
+
+<style>
+  .wp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); margin: var(--space-8) 0;
+    padding: var(--space-4); background: var(--surface-raised); border: 1px solid var(--line); }
+  .wp__inputs { display: flex; flex-direction: column; gap: var(--space-4); }
+  .wp__inputs .label { display: flex; justify-content: space-between; color: var(--ink-muted); margin-bottom: var(--space-2); }
+  .wp__inputs output { color: var(--ink); }
+  .wp__inputs input { width: 100%; accent-color: var(--safelight); }
+  .wp__bars { display: flex; gap: var(--space-4); align-items: flex-end; height: 140px; }
+  .wp__bar { position: relative; flex: 1; height: 100%; border: 1px solid var(--line-strong);
+    background-image: radial-gradient(var(--grain) 1px, transparent 1.4px); background-size: var(--dot-pitch) var(--dot-pitch); }
+  .wp__fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); transition: height .15s ease; }
+  .wp__bar .meta { position: absolute; top: var(--space-1); left: var(--space-2); }
+  .wp__verdict { grid-column: 1 / -1; margin: 0; display: flex; gap: var(--space-4); align-items: baseline; flex-wrap: wrap; }
+  .wp__label { font: 400 28px/1.2 var(--font-display); }
+  .wp__label[data-kind="best"] { color: var(--cyan); }
+  .wp__label[data-kind="inaccuracy"], .wp__label[data-kind="mistake"], .wp__label[data-kind="blunder"] { color: var(--safelight); }
+  @media (max-width: 640px) { .wp { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const T = { inaccuracy: 5, mistake: 10, blunder: 15 };
+  const win = (cp: number) => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
+  const fmt = (cp: number) => (cp > 0 ? '+' : '') + (cp / 100).toFixed(1);
+
+  class WinProb extends HTMLElement {
+    connectedCallback() {
+      const before = this.querySelector<HTMLInputElement>('[data-before]')!;
+      const after = this.querySelector<HTMLInputElement>('[data-after]')!;
+      const update = () => {
+        const b = Number(before.value), a = Number(after.value);
+        const wb = win(b), wa = win(a), lost = Math.max(0, wb - wa);
+        this.querySelector('[data-before-out]')!.textContent = `${fmt(b)} · ${wb.toFixed(0)}%`;
+        this.querySelector('[data-after-out]')!.textContent = `${fmt(a)} · ${wa.toFixed(0)}%`;
+        this.querySelector<HTMLElement>('[data-bar-before]')!.style.height = `${wb}%`;
+        this.querySelector<HTMLElement>('[data-bar-after]')!.style.height = `${wa}%`;
+        const kind = lost >= T.blunder ? 'blunder' : lost >= T.mistake ? 'mistake' : lost >= T.inaccuracy ? 'inaccuracy' : 'best';
+        const name = { best: 'Good move', inaccuracy: 'Inaccuracy ?!', mistake: 'Mistake ?', blunder: 'Blunder ??' }[kind];
+        const v = this.querySelector<HTMLElement>('[data-verdict]')!;
+        v.textContent = name; v.dataset.kind = kind;
+        this.querySelector('[data-detail]')!.textContent =
+          `Lost ${lost.toFixed(1)} points of win chance (thresholds: ${T.inaccuracy} / ${T.mistake} / ${T.blunder})`;
+      };
+      before.addEventListener('input', update);
+      after.addEventListener('input', update);
+      update();
+    }
+  }
+  if (!customElements.get('win-prob')) customElements.define('win-prob', WinProb);
+</script>

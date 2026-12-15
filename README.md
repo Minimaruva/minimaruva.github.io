@@ -14,7 +14,7 @@ npm run build    # static site in dist/
 
 | To change | Edit |
 | --- | --- |
-| Projects (Work page, featured on Home) | `src/data/projects.ts` |
+| Projects: card + own page at /work/<name>/ (`hidden: true` hides one) | `src/content/projects/*.mdx` |
 | CV | `src/data/cv.ts` |
 | Name, links, CV PDF | `src/data/site.ts` |
 | Photos (Darkroom) | put files in `public/photos/`, list them in `src/data/photos.ts` |

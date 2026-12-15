@@ -4,10 +4,11 @@ import SectionHeader from '../components/SectionHeader.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CvEntry from '../components/CvEntry.astro';
 import { site } from '../data/site';
-import { projects } from '../data/projects';
+import { getProjects } from '../data/projects';
 import { experience } from '../data/cv';
 
-const featured = projects.filter((p) => p.featured).slice(0, 3);
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured).slice(0, 3);
 const latestRole = experience[0];
 ---
 <BaseLayout>

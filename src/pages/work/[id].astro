@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DitherImage from '../../components/DitherImage.astro';
+import Tag from '../../components/Tag.astro';
+import { getProjects, type ProjectEntry } from '../../data/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, prev: projects[i - 1], next: projects[i + 1], index: i },
+  }));
+}
+
+interface Props { project: ProjectEntry; prev?: ProjectEntry; next?: ProjectEntry; index: number }
+const { project, prev, next, index } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+const frame = `${String(index + 1).padStart(2, '0')}A`;
+---
+<BaseLayout title={p.title} description={p.summary}>
+  <article>
+    <header class="page-head wrap project-head">
+      <span class="label"><a href="/work/">← Work</a> · Frame {frame}</span>
+      <h1 class="page-title">{p.title}</h1>
+      <p class="meta project-meta">
+        {p.year} · {p.role}{p.status && <> · <span class="accent">{p.status}</span></>}
+      </p>
+      <p class="lead measure">{p.summary}</p>
+      <div class="tag-row project-tags">{p.tags.map((t) => <Tag>{t}</Tag>)}</div>
+      {p.links.length > 0 && (
+        <div class="hero-actions">
+          {p.links.map((l, i) => (
+            <a class={i === 0 ? 'gr-btn gr-btn--primary' : 'gr-btn'} href={l.href} target="_blank" rel="noopener">
+              {l.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="wrap project-cover">
+      <DitherImage {...p.image} width={1200} height={560} cell={p.image.mode === 'halftone' ? 10 : 3} />
+    </div>
+
+    <div class="wrap">
+      <div class="prose project-body">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="wrap project-nav" aria-label="More projects">
+      {prev ? <a href={`/work/${prev.id}/`}><span class="label muted">← Previous</span><span class="row-title">{prev.data.title}</span></a> : <span />}
+      {next && <a href={`/work/${next.id}/`} class="next"><span class="label muted">Next →</span><span class="row-title">{next.data.title}</span></a>}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .project-head .label a { text-decoration: none; }
+  .project-head .label a:hover { text-decoration: underline; }
+  .project-meta { margin: 0 0 var(--space-6); }
+  .project-tags { margin-top: var(--space-6); }
+  .project-cover { margin-top: var(--space-12); }
+  .project-body { margin-top: var(--space-12); }
+  .project-nav { display: flex; justify-content: space-between; gap: var(--space-6); margin-top: var(--space-16);
+    padding-top: var(--space-6); border-top: 1px solid var(--ink); }
+  .project-nav a { display: flex; flex-direction: column; gap: var(--space-1); text-decoration: none; }
+  .project-nav a:hover .row-title { color: var(--safelight); }
+  .project-nav .next { text-align: right; margin-left: auto; }
+</style>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../data/projects';
+
+const projects = await getProjects();
+const frame = (i: number) => `${String(i + 1).padStart(2, '0')}A`;
+---
+<BaseLayout title="Work" description="Projects by Vladyslav Yahnon: AI tools, machine learning and web apps.">
+  <header class="page-head wrap">
+    <span class="label">Contact sheet · {projects.length} frames</span>
+    <h1 class="page-title">Work</h1>
+    <p class="lead measure">
+      Things I have built, newest first. Open one for the full story; hover an image to see it in colour. University projects
+      will join this sheet soon.
+    </p>
+  </header>
+  <section class="section wrap" aria-label="Projects">
+    <div class="grid-cards">
+      {projects.map((p, i) => <ProjectCard project={p} frame={frame(i)} />)}
+    </div>
+  </section>
+</BaseLayout>

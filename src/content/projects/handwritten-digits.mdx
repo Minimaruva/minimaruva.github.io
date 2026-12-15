@@ -1,0 +1,51 @@
+---
+title: Handwritten digit recogniser
+year: '2025'
+role: Solo
+summary: Draw a digit and a model trained on MNIST guesses it. Most of the work was making canvas drawings look like MNIST input, with Pillow filters for centring and anti-aliasing.
+tags: [Python, Deep learning, Tkinter, Pillow]
+links:
+  - { label: Source, href: 'https://github.com/Minimaruva/HandWrittenDigit' }
+image: { src: 'https://raw.githubusercontent.com/Minimaruva/HandWrittenDigit/master/assets/demonstration.gif', mode: bayer, alt: 'The drawing app guessing a digit' }
+order: 5
+---
+import DitherImage from '../../components/DitherImage.astro';
+
+A classic first deep-learning project, with a twist I didn't expect: the model was the easy part.
+
+<figure class="plain-figure">
+  <img src="https://raw.githubusercontent.com/Minimaruva/HandWrittenDigit/master/assets/demonstration.gif"
+    alt="Drawing digits in the app and seeing the model's guesses" loading="lazy" />
+  <figcaption class="gr-dither__cap">Drawing digits and getting live predictions</figcaption>
+</figure>
+
+## What it does
+
+- Trains a network on the MNIST handwritten digits dataset.
+- Opens a simple Tkinter canvas where you draw a digit and see what the model thinks it is.
+
+## The interesting problem
+
+The model scores very well on the MNIST test set, but it was much worse on digits drawn in the app. The reason is
+preprocessing. MNIST digits were fitted into a 20×20 box, anti-aliased to greyscale, then centred in a 28×28 image by
+their centre of mass. A raw drawing from a Tkinter canvas looks nothing like that.
+
+So I used Pillow filters to make my drawings more MNIST-like: cropping, scaling, blurring the edges and centring them
+the same way.
+
+<DitherImage
+  src="https://raw.githubusercontent.com/Minimaruva/HandWrittenDigit/master/assets/model_results.png"
+  alt="Training and test accuracy of the model"
+  width={900} height={500} mode="bayer" cell={2} contrast={1.3}
+  caption="Results on the MNIST test set"
+/>
+
+It still confuses some digits, especially 7s and 9s. Next steps would be data augmentation (rotating, scaling and
+distorting the training images) and adding my own drawings from the app to the training set.
+
+## What I learned
+
+{/* Vlad: rewrite this in your own words. */}
+
+A model is only as good as the match between its training data and what it sees in use. That lesson has come up in
+almost every ML project since.

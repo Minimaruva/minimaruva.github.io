@@ -1,0 +1,37 @@
+---
+title: Fake news detection
+year: '2026'
+role: Solo
+summary: A passive-aggressive text classifier, written entirely without AI assistance to keep my fundamentals sharp. The tutorial dataset had disappeared, so I assembled a labelled one myself.
+tags: [Python, scikit-learn, NLP]
+links:
+  - { label: Source, href: 'https://github.com/Minimaruva/Fake-News-Detection' }
+image: { scene: sun, mode: bayer, alt: 'Placeholder: a dithered landscape' }
+order: 4
+---
+
+## Why no AI
+
+I noticed I was leaning on AI for more and more of my programming, from pasted snippets to agentic coding, and that my
+fundamentals were slipping. So I set myself a challenge: build a project from start to finish without using any AI.
+
+## What it does
+
+It classifies news articles as real or fake with a **PassiveAggressiveClassifier**, an online learning algorithm that
+stays put when it predicts correctly and corrects itself aggressively when it is wrong.
+
+I started from a tutorial, but the dataset link in it was dead. I found a replacement on Kaggle with real and fake
+articles in separate files, so I had to build the labelled dataset myself and adapt the rest of the pipeline to it.
+
+## What went wrong
+
+I forgot to add the datasets to `.gitignore`, assuming the CSV files were small enough for GitHub. They weren't, and
+because they were already in my commit history, deleting them or ignoring them afterwards didn't stop Git from trying to
+push them. Untangling that history by hand was the hardest part of the project.
+
+## What I learned
+
+{/* Vlad: rewrite this in your own words. */}
+
+Working without AI was slower but I remembered far more of it. And the Git lesson stuck: big data files get ignored
+before the first commit, not after.

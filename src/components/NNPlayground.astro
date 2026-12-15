@@ -1,0 +1,66 @@
+---
+/** Live, from-scratch neural network trained in the browser. Logic: src/scripts/nn-playground.ts */
+const datasets = [
+  ['circle', 'Circle'],
+  ['spiral', 'Spiral'],
+  ['xor', 'XOR'],
+  ['blobs', 'Two blobs'],
+];
+---
+<nn-playground class="nn">
+  <div class="nn__board">
+    <canvas data-board width="640" height="640" role="img"
+      aria-label="Training data as squares and the network's decision regions as dithered colour"></canvas>
+  </div>
+  <div class="nn__panel">
+    <div>
+      <span class="label">Dataset</span>
+      <div class="gr-toggle nn__sets" role="radiogroup" aria-label="Dataset">
+        {datasets.map(([id, label]) => (
+          <button type="button" class="gr-toggle__opt" role="radio" aria-checked="false" data-dataset={id}>{label}</button>
+        ))}
+      </div>
+    </div>
+    <label class="nn__range">
+      <span class="label">Hidden layers <output data-layers-out></output></span>
+      <input type="range" min="1" max="4" value="2" data-layers />
+    </label>
+    <label class="nn__range">
+      <span class="label">Neurons per layer <output data-neurons-out></output></span>
+      <input type="range" min="2" max="10" value="6" data-neurons />
+    </label>
+    <label class="nn__range">
+      <span class="label">Learning rate <output data-lr-out></output></span>
+      <input type="range" min="0" max="4" value="3" data-lr />
+    </label>
+    <div class="nn__buttons">
+      <button type="button" class="gr-btn gr-btn--primary" data-play>Train</button>
+      <button type="button" class="gr-btn" data-step>Step</button>
+      <button type="button" class="gr-btn gr-btn--link" data-reset>Reset</button>
+    </div>
+    <div>
+      <canvas data-chart class="nn__chart" width="480" height="80" aria-hidden="true"></canvas>
+      <p class="meta nn__stats" data-stats aria-live="polite"></p>
+    </div>
+  </div>
+</nn-playground>
+
+<style>
+  .nn { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-6); margin: var(--space-8) 0;
+    padding: var(--space-4); background: var(--surface-raised); border: 1px solid var(--line); }
+  .nn__board canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; border: 1px solid var(--line); }
+  .nn__panel { display: flex; flex-direction: column; gap: var(--space-4); }
+  .nn__panel .label { display: flex; justify-content: space-between; color: var(--ink-muted); margin-bottom: var(--space-2); }
+  .nn__panel output { color: var(--ink); }
+  .nn__sets { flex-wrap: wrap; }
+  .nn__range { display: block; }
+  .nn__range input { width: 100%; accent-color: var(--safelight); }
+  .nn__buttons { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+  .nn__chart { display: block; width: 100%; height: 80px; }
+  .nn__stats { margin: var(--space-2) 0 0; }
+  @media (max-width: 760px) { .nn { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import '../scripts/nn-playground';
+</script>

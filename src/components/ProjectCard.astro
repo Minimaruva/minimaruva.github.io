@@ -1,29 +1,27 @@
 ---
 import DitherImage from './DitherImage.astro';
 import Tag from './Tag.astro';
-import type { Project } from '../data/projects';
+import type { ProjectEntry } from '../data/projects';
 
-interface Props { project: Project; frame?: string }
-const { project: p, frame } = Astro.props;
+interface Props { project: ProjectEntry; frame?: string }
+const { project, frame } = Astro.props;
+const p = project.data;
 const meta = [p.year, p.role].filter(Boolean).join(' · ');
-const href = p.links[0]?.href;
+const href = `/work/${project.id}/`;
 ---
-<article class="gr-card">
-  <div class="gr-card__media">
+<article class="gr-card gr-card--link">
+  <a class="gr-card__media" href={href} tabindex="-1" aria-hidden="true">
     <DitherImage {...p.image} width={600} height={400} />
-    {frame && <span class="gr-card__frame" aria-hidden="true">{frame}</span>}
-  </div>
+    {frame && <span class="gr-card__frame">{frame}</span>}
+  </a>
   <p class="gr-card__meta">{meta}{p.status && <> · <span class="accent">{p.status}</span></>}</p>
-  <h3 class="gr-card__title">{href ? <a href={href}>{p.title}</a> : p.title}</h3>
+  <h3 class="gr-card__title"><a href={href}>{p.title}</a></h3>
   <p class="gr-card__summary">{p.summary}</p>
   <div class="tag-row">{p.tags.map((t) => <Tag>{t}</Tag>)}</div>
-  {p.links.length > 0 && (
-    <div class="gr-card__links">
-      {p.links.map((l) => (
-        <a class="gr-link" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>
-          {l.label} <span aria-hidden="true">{l.href.startsWith('http') ? '↗' : '→'}</span>
-        </a>
-      ))}
-    </div>
-  )}
+  <div class="gr-card__links">
+    <a class="gr-link" href={href}>Read more <span aria-hidden="true">→</span></a>
+    {p.links.map((l) => (
+      <a class="gr-link" href={l.href} target="_blank" rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>
+    ))}
+  </div>
 </article>

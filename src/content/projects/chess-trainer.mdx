@@ -1,0 +1,59 @@
+---
+title: Chess trainer
+year: '2026'
+role: Solo
+status: In progress
+summary: A chess coach that runs entirely in the browser. Play Stockfish at eight levels, get a move-by-move review of every game, and drill my own mistakes as spaced-repetition puzzles. No server, no accounts.
+tags: [TypeScript, React, Stockfish / WASM, Vitest]
+links: []
+image: { scene: board, mode: halftone, alt: 'Placeholder: a chessboard' }
+order: 1
+featured: true
+---
+import WinProbability from '../../components/WinProbability.astro';
+
+{/* Vlad: replace the cover with a real screenshot: put it in public/projects/chess.png and set image.src: /projects/chess.png */}
+
+## Why I built it
+
+I play casually and wanted to get better without paying for game reviews. So I built the tool I wanted: something that
+plays me, tells me where each game went wrong in plain words, and makes me practise exactly those positions until they
+stick.
+
+## What it does
+
+- **Play** against Stockfish at eight levels, with an optional clock, takebacks and either colour.
+- **Import** a PGN, or pick one of my recent games straight from chess.com's public API.
+- **Review** every move of a game, with an eval bar, an eval graph you can click through, and labels from *best* to
+  *blunder*. Each mistake shows the better move as an arrow and the engine's line.
+- **Retry** my mistakes with the answer hidden. Anything I can't fix becomes a puzzle that comes back on a
+  spaced-repetition schedule (1, 3, 7 and 21 days).
+- **Learn openings** with a guide mode that draws the book moves as arrows and explains the plan behind each one.
+
+## How a move gets its label
+
+Engines think in centipawns (hundredths of a pawn), but a 2-pawn swing matters far more in a level position than when
+you are already a queen up. So before judging a move, the app turns each evaluation into a **win chance** using
+Lichess's published formula, then labels the move by how many points of win chance it threw away. Try it:
+
+<WinProbability />
+
+The thresholds live in one constants file, so they are easy to tune. *Brilliant* and *great* moves use extra rules
+(giving up material while staying on top, or finding the only move that holds), and each label explains its rule in a
+tooltip.
+
+## How it works
+
+- **Stockfish compiled to WebAssembly**, running in a Web Worker so the board never freezes while it thinks. One small
+  module wraps the engine, so the rest of the app never touches raw UCI.
+- **chess.js** for the rules, PGN and FEN; **chessground** (Lichess's board) for drawing, arrows and highlights.
+- Everything is saved in the browser: games, settings and puzzle progress.
+- The chess logic (labelling, scheduling, the opening tree) is plain functions with unit tests in Vitest.
+
+## What I learned
+
+{/* Vlad: rewrite this in your own words. */}
+
+Working out what a "mistake" means turned out to be the interesting part: the raw engine number is the wrong thing to
+judge, and win probability is a better one. Keeping every threshold in one file made tuning the feel of the review much
+quicker.

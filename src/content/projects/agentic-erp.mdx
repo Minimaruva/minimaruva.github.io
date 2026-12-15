@@ -1,0 +1,61 @@
+---
+title: Agentic ERP dashboard
+year: '2026'
+role: HackEurope · Team
+summary: A supply-chain dashboard where deterministic Python pipelines choose the deals and an LLM only explains them. Every agent action waits for human approval before a Stripe invoice goes out, and Paid.ai tracks what each run costs against what it saves.
+tags: [Python, LangGraph, TypeScript, Gemini, Stripe]
+links:
+  - { label: Source, href: 'https://github.com/Minimaruva/HackEurope2026-Agentic-ERP-Dashboard' }
+  - { label: Devpost, href: 'https://devpost.com/software/erp-business-optimisation' }
+image: { scene: grid, mode: bayer, alt: 'Placeholder: a graph of connected nodes' }
+order: 2
+featured: true
+---
+import DitherImage from '../../components/DitherImage.astro';
+
+Built in a weekend at **HackEurope** (Agentic track, 1,000 participants across Paris and two other European sites) with
+Hampton Square Coding Club.
+
+## The problem
+
+Businesses want "AI agents" in their operations, but a black box that signs supplier contracts is a hard sell. We
+wanted the opposite: an agent whose decisions you can check line by line, where a human approves anything that costs
+money, and where you can see whether the agent is worth what it costs to run.
+
+## What we built
+
+A modular ERP dashboard, starting with a **supply-chain module**. It compares the contracts a business already holds
+against live market offers and recommends better deals.
+
+1. **Deterministic sorting first.** Active filters and a greedy knapsack fill the supply demand from the available
+   offers. No LLM is involved in choosing.
+2. **"Flavours"** are further greedy sorters that pull out the best option for one priority: lowest cost, fastest
+   shipment or lowest risk.
+3. **Human in the loop.** A review screen lets the user compare flavours and approve the agent's actions before
+   anything executes, then compose a Stripe invoice straight away.
+4. **Explainability.** Only after the choice is final does Gemini write a report justifying it from the deterministic
+   numbers, for example "Supplier B selected to avoid port strikes in Region X".
+
+<DitherImage
+  src="https://github.com/user-attachments/assets/9d2c089f-00a8-4c16-9988-805da4b524f8"
+  alt="The Agentic ERP dashboard"
+  width={1121} height={685} mode="bayer" cell={2}
+  caption="The dashboard · HackEurope 2026"
+/>
+
+## How it works
+
+- **Backend:** Python with LangGraph orchestrating the agent workflow: data fetching, risk assessment and heuristic
+  optimisation as graph nodes.
+- **Context:** DuckDuckGo search for live news about disruptions; Gemini (via LangChain) for the written explanation
+  only.
+- **Billing:** the Paid.ai SDK inside the LangGraph nodes emits a signal every time optimisation runs or an invoice is
+  generated, so agent cost is tracked against value saved. Stripe invoicing sits behind the human approval step.
+- **Frontend:** TypeScript, including the review interface.
+
+## What I learned
+
+{/* Vlad: rewrite this in your own words: your part of the team's work, what went wrong at 3am, what you'd change. */}
+
+The design choice I'm proudest of is keeping the LLM out of the decision: deterministic code picks the deal, and the
+model is only allowed to explain it. That made the system easy to trust and easy to debug in a 24-hour build.

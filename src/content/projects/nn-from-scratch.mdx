@@ -1,0 +1,76 @@
+---
+title: Neural network from scratch
+year: '2025'
+role: Solo
+summary: Feedforward, backpropagation and SGD in plain NumPy, with the maths derived by hand, plus a Tkinter app that loads any CSV, preprocesses it and animates training live.
+tags: [Python, NumPy, Tkinter]
+links:
+  - { label: Source, href: 'https://github.com/Minimaruva/Neural-Net-from-Scratch' }
+image: { src: 'https://raw.githubusercontent.com/Minimaruva/Neural-Net-from-Scratch/main/assets/graphui.png', mode: bayer, alt: 'The network graph visualiser' }
+order: 3
+featured: true
+---
+import DitherImage from '../../components/DitherImage.astro';
+import NNPlayground from '../../components/NNPlayground.astro';
+
+I wanted to know what actually happens inside `model.fit()`. So I wrote a small fully connected network with nothing but
+NumPy: forward pass, loss, backpropagation and gradient descent, each derived on paper first and then turned into code.
+
+## Try it
+
+This is the same idea ported to the browser: a tiny network written from scratch in TypeScript, training live on your
+screen. The squares are the training points; the dithered colour is what the network currently believes about every
+point in the plane. Denser dots mean it is more confident.
+
+<NNPlayground />
+
+Things to try: the **spiral** needs at least two hidden layers to untangle. **XOR** is the classic problem a network
+with no hidden layer cannot solve. Push the learning rate to 3 and watch training get unstable.
+
+## The Python project
+
+The original is a library plus a desktop app:
+
+- **Data prep:** load a CSV (or separate train and test files), pick the label column, then encode categories, fill
+  missing values and normalise (z-score), all from the GUI.
+- **Architecture preview:** set the layer sizes and see the network drawn as a graph before training.
+- **Live training:** watch the loss fall as the network trains. The Kaggle Titanic dataset is included as a demo.
+
+<DitherImage
+  src="https://raw.githubusercontent.com/Minimaruva/Neural-Net-from-Scratch/main/assets/data_prepui.png"
+  alt="The data preparation screen of the Tkinter app"
+  width={1000} height={620} mode="bayer" cell={2} contrast={1.4}
+  caption="Data prep · load, encode, fill, normalise"
+/>
+
+<figure class="plain-figure">
+  <img src="https://raw.githubusercontent.com/Minimaruva/Neural-Net-from-Scratch/main/assets/training.gif"
+    alt="Animation of the network training, with the loss falling" loading="lazy" />
+  <figcaption class="gr-dither__cap">Training animation from the desktop app</figcaption>
+</figure>
+
+The library works without the GUI too:
+
+```python
+from nn_from_scratch.network import train_network, predict
+
+# X: (features, samples), Y: (outputs, samples)
+weights, biases, loss_history = train_network(
+    X, Y, layer_dims=[X.shape[0], 8, Y.shape[0]], epochs=500, learning_rate=0.05
+)
+preds = predict(X, weights, biases)
+```
+
+## The maths, briefly
+
+Each layer computes `z = W·a + b` and passes it through an activation. Training minimises the loss by nudging every
+weight against its gradient. Backpropagation gets all those gradients in one backward sweep with the chain rule: the
+error at the output is passed back through each layer's weights and scaled by the slope of its activation.
+
+## What I learned
+
+{/* Vlad: rewrite this in your own words. */}
+
+Deriving backpropagation by hand made the shapes of every matrix click, and most of my bugs turned out to be
+transposes. Abstracting the layers and the training loop so the same code works on any dataset was harder, and more
+useful, than the maths itself.
